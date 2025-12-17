@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Project</title>
+
+<style>
+body{
+  margin:0;
+  background:#e7f641;
+  font-family:Arial;
+}
+
+/* Main container */
+.main{
+  display:flex;
+  flex-direction:column;
+  gap:40px;
+  align-items:center;
+  padding:40px;
+}
+
+/* Card */
+.card{
+  /* width:720px;
+  height:900vh; */
+  background:rgb(242, 230, 230);
+padding: 40px 200px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  text-align:center;
+}
+
+/* Progress bar */
+.progress-box{
+  height:20px;
+  background:#ddd;
+  border-radius:10px;
+  overflow:hidden;
+}
+.progress-bar{
+  height:100%;
+  background:linear-gradient(to right,#07da15,#d6d606);
+  animation:load 4s linear;
+}
+@keyframes load{
+  from{width:0%}
+  to{width:100%}
+}
+
+/* Common button */
+.btn{
+  padding:10px 30px;
+  border:none;
+  color:white;
+  border-radius:90px;
+  cursor:pointer;
+  transition:transform 0.3s;
+}
+.btn:hover{ transform:scale(1.1); }
+
+/* Button colors */
+.orange{
+   background:#ff5722; 
+  
+}
+.primary{ 
+  background:#2196f3;
+ }
+.secondary{
+   background:#4caf50; 
+  }
+.danger{
+   background:#f44336;
+   }
+.warning{
+   background:#ff9800;
+   }
+
+/* Tooltip */
+.tip{
+  position:relative;
+  margin:10px 0;
+}
+.tip span{
+  position:absolute;
+  top:-30px;
+  left:50%;
+  transform:translateX(-50%);
+  background:black;
+  color:white;
+  padding:4px 8px;
+  font-size:12px;
+  opacity:0;
+}
+.tip:hover span{opacity:1}
+
+/* Image */
+img{
+  width:100%;
+  filter:grayscale(70%);
+}
+img:hover{filter:grayscale(0%)}
+
+/* Modal */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+.modal div{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+}
+
+
+/* Just for scrolling space */
+.spacer{
+  height:100px;
+}
+
+/* Skill section */
+.skills{
+  width:400px;
+  margin:auto;
+  background:#fff;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.skill{
+  margin-bottom:15px;
+  width: 250px;
+}
+
+.skill-name{
+  margin-bottom:5px;
+  font-weight:bold;
+}
+
+/* Progress bar */
+.bar{
+  width:100%;
+  height:20px;
+  background:#ddd;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.fill{
+  height:100%;
+  width:0;
+  border-radius:10px;
+  transition:width 2s;
+}
+
+/* Colors */
+.html{ background:#e44d26; }
+.css{ background:#2965f1; }
+.js{ background:#f0db4f; }
+
+
+
+/* Card container */
+.flip-card{
+  width:350px;
+  height:180px;
+  perspective:1000px;   /* 3D effect */
+  padding: 10px 500px;
+}
+
+/* Inner card */
+.flip-inner{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform 0.6s;
+}
+
+/* Flip on hover */
+.flip-card:hover .flip-inner{
+  transform:rotateY(180deg);
+}
+
+/* Front & Back */
+.flip-front,
+.flip-back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
+  border-radius:10px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:18px;
+  color:white;
+}
+
+/* Front side */
+.flip-front{
+  background:#2196f3;
+}
+
+/* Back side */
+.flip-back{
+  background:#ff5722;
+  transform:rotateY(180deg);
+}
+.spin{
+  padding: 10px 700px;
+  font-size: 20px;
+}
+.sp{
+   white-space: nowrap;   
+  /* text-align:center; */
+}
+
+/* 1️⃣ Circle Spinner */
+.spinner{
+  width:50px;
+  height:50px;
+  border:6px solid #ddd;
+  border-top:6px solid #2196f3;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+  text-align: center;
+  
+}
+
+/* 2️⃣ Dots Spinner */
+.dots{
+  display:flex;
+  gap:6px;
+}
+.dots div{
+  width:12px;
+  height:12px;
+  background:#ff5722;
+  border-radius:50%;
+  animation:blink 1.4s infinite both;
+}
+.dots div:nth-child(2){ animation-delay:0.2s; }
+.dots div:nth-child(3){ animation-delay:0.4s; }
+
+/* 3️⃣ Bars Spinner */
+.bars{
+  display:flex;
+  gap:4px;
+}
+.bars div{
+  width:6px;
+  height:30px;
+  background:#4caf50;
+  animation:stretch 1s infinite;
+}
+.bars div:nth-child(2){ animation-delay:0.1s; }
+.bars div:nth-child(3){ animation-delay:0.2s; }
+.bars div:nth-child(4){ animation-delay:0.3s; }
+
+/* Animations */
+@keyframes spin{
+  from{ transform:rotate(0deg); }
+  to{ transform:rotate(360deg); }
+}
+
+@keyframes blink{
+  0%,80%,100%{ opacity:0.3; }
+  40%{ opacity:1; }
+}
+
+@keyframes stretch{
+  0%,100%{ transform:scaleY(0.4); }
+  50%{ transform:scaleY(1); }
+}
+
+
+/* Hero section */
+.hero h1{
+  font-size:32px;
+  padding: 10px 500px;
+  
+}
+
+.hero h2{
+  font-size:32px;
+  padding: 10px 500px;
+  
+}
+
+/* Typing effect */
+.type{
+  display:inline-block;
+  overflow:hidden;
+  white-space:nowrap;
+  border-right:3px solid #38bdf8; /* cursor */
+  width:0;
+  animation:
+    typing 4s steps(22) forwards,
+    blink 0.7s infinite;
+}
+
+/* Typing animation */
+@keyframes typing{
+  from{ width:0 }
+  to{ width:22ch }
+}
+
+/* Cursor blinking */
+@keyframes blink{
+  50%{ border-color:transparent }
+}
+
+.shim{
+  padding: 10px 500px;
+
+}
+/* Skeleton Card */
+.card1{
+  width:400px;
+  height:220px;
+  border-radius:10px;
+  background:#ddd;
+  position:relative;
+  overflow:hidden;
+  border: 3px solid #cc4f02;
+}
+
+/* Shimmer effect */
+.card1::after{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-150px;
+  width:150px;
+  height:100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  animation:shimmer 1.5s infinite;
+}
+
+/* Animation */
+@keyframes shimmer{
+  0%{ left:-150px; }
+  100%{ left:100%; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+  <!-- Task 1 -->
+  <div class="card">
+    <h2>Task 1 - Progress Bar</h2>
+    <p>Loading 0% to 100%</p>
+    <div class="progress-box">
+      <div class="progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- Task 2 -->
+  <div class="card">
+    <h2>Task 2 - Landing Page</h2>
+    <button class="btn orange" onclick="openM()">Open Modal</button>
+
+    <div class="tip">
+      Hover me
+      <span>Tooltip</span>
+    </div>
+
+    <img src="Nature Desktop Wallpaper.jpg">
+  </div>
+
+  <!-- Task 3 -->
+  <div class="card">
+    <h2>Task 3 - Button Hover Effects</h2>
+    <button class="btn primary">Primary Button</button>
+    <button class="btn secondary">Secondary Button</button>
+    <button class="btn danger">Danger Button</button>
+    <button class="btn warning">Warning Button</button>
+  </div>
+
+</div>
+
+<div class="modal" id="m">
+  <div>
+    <p>This is modal</p>
+    <button class="btn orange" onclick="closeM()">Close</button>
+  </div>
+</div>
+
+<script>
+function openM(){ m.style.display='flex'; }
+function closeM(){ m.style.display='none'; }
+</script>
+
+
+<div class="spacer"></div>
+
+
+<div class="skills" id="skills">
+  <h2>Task 4 - Animated Skill Bars</h2>
+  <h3>My Skills</h3>
+
+  <div class="skill">
+    <div class="skill-name">HTML</div>
+    <div class="bar">
+      <div class="fill html" data-width="90%"></div>
+    </div>
+  </div>
+
+  <div class="skill">
+    <div class="skill-name">CSS</div>
+    <div class="bar">
+      <div class="fill css" data-width="80%"></div>
+    </div>
+  </div>
+
+  <div class="skill">
+    <div class="skill-name">JavaScript</div>
+    <div class="bar">
+      <div class="fill js" data-width="70%"></div>
+    </div>
+  </div>
+</div>
+
+<div class="spacer"></div>
+
+
+<script>
+const skills = document.querySelectorAll('.fill');
+
+window.addEventListener('scroll', () => {
+  const section = document.getElementById('skills');
+  const top = section.getBoundingClientRect().top;
+
+  if(top < window.innerHeight){
+    skills.forEach(bar => {
+      bar.style.width = bar.dataset.width;
+    });
+  }
+});
+</script><br>
+
+
+<div class="flip-card">
+  <h2>Task 5 -Flip Card Animation </h2>
+  <div class="flip-inner">
+    <div class="flip-front">
+      Front Side
+    </div>
+    <div class="flip-back">
+      Back Side
+    </div>
+  </div>
+</div><br><br>
+
+
+<br><div class="spin">
+
+  <div class="sp">
+<h2>Task 6 - Animated Loading Spinner</h2></div>
+<div class="spinner"></div><br>
+<div class="dots">
+  <div></div><div></div><div></div>
+</div>
+<br>
+<div class="bars">
+  <div></div><div></div><div></div><div></div>
+  </div>
+</div><br>
+
+
+<div class="hero">
+  <h2>Task 7 - Text Typing Animation</h2>
+  <h1>Vetri <span class="type"> Technology Solutions</span></h1>
+</div>
+
+<div class="shim">
+  <h1>Task 8 - Shimmer Effect on Cards</h1>
+
+<div class="card1"><img src="magical-landscape-3840x2160-14469.jpg"></div><br>
+<div class="card1"><img src="Nature Desktop Wallpaper.jpg"></div><br>
+<div class="card1"><img src="scenary.jpg"></div><br>
+</div>
+</body>
+</html>
